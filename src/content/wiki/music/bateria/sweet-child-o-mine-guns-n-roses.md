@@ -4,38 +4,96 @@ type: docs
 weight: 10
 ---
 
-## Início anotado, restante em estudo
+**A transcrição da bateria ainda não está finalizada.** Estas anotações da aula com Erickson cobrem apenas os trechos estudados até agora.
 
-Anotações iniciais da aula com Erickson. **O restante da música continua em estudo** e será acrescentado depois. Este registro cobre somente a introdução e os primeiros ataques da bateria descritos até aqui.
+## Introdução
 
-Andamento de referência: **126 BPM**, informado a partir do Moisés. Compasso **4/4**, com a semínima valendo um tempo.
+Compasso **4/4** e andamento de **126 BPM**, conforme o Moisés.
 
-## Introdução de guitarra
+A guitarra começa sozinha. Espere um pouco antes de entrar com a bateria. A duração dessa espera ainda está em aberto.
 
-A música começa com a guitarra sozinha. A contagem inicial anotada foi de **aproximadamente sete compassos, ainda a conferir**.
+### Entrada da bateria
 
-No tempo 1 do compasso seguinte, a bateria entra com **bumbo e prato de ataque (crash) juntos**. Depois desse ataque, aguardar o restante desse compasso.
+No **tempo 1 do primeiro compasso** da bateria, toque **bumbo e crash juntos**. O *triplet* no ride começa no fim desse compasso e atravessa a barra de compasso.
 
-## Primeiros ataques no ride
+Na grade de **12ths** do Groove, cada tempo se divide em três partes iguais. Mantenha o mesmo intervalo entre os três golpes no ride.
 
-No tempo 1 do próximo compasso, começar no ride com **três ataques consecutivos nas três primeiras posições de semicolcheia do tempo 1**. Dividir o tempo em quatro partes iguais e tocar na primeira, na segunda e na terceira.
+| Compasso | Posição na grade de 12ths | O que tocar |
+| --- | --- | --- |
+| 1º | 1ª posição (tempo 1) | Bumbo e crash juntos |
+| 1º | 11ª e 12ª posições (duas últimas subdivisões do tempo 4) | Dois golpes no ride |
+| 2º | 1ª posição (tempo 1) | Terceiro golpe no ride |
 
-| Posição dentro do tempo 1 | Ação anotada |
+Toque esse padrão **três vezes seguidas, sem variação**. Na quarta vez, faça a passagem descrita a seguir.
+
+<iframe src="https://guisso.dev/groove/#/embed/g/BH4AAEQCK8RAAAAAAAAAAAVAAABAAAAAAAAvU3dlZXQgQ2hpbGQgTycgTWluZSDigJQgaW50cm9kdcOnw6NvIChyYXNjdW5obykA" width="100%" height="300" frameborder="0" style="border:0" loading="lazy"></iframe>
+
+[Abrir a introdução no Groove](https://guisso.dev/groove/#/g/BH4AAEQCK8RAAAAAAAAAAAVAAABAAAAAAAAvU3dlZXQgQ2hpbGQgTycgTWluZSDigJQgaW50cm9kdcOnw6NvIChyYXNjdW5obykA).
+
+### Quarta vez
+
+No **primeiro compasso**, toque o prato de ataque (crash) e o bumbo juntos no tempo 1. Em seguida, toque **caixa e surdo juntos em colcheias** até o fim do compasso.
+
+No **segundo compasso**, continue com caixa e surdo juntos até o tempo 2. Faça uma pausa em **2&** antes do primeiro *flam*. O símbolo **&** indica a segunda colcheia de cada tempo.
+
+| Contagem do segundo compasso | O que tocar |
 | --- | --- |
-| Primeira semicolcheia, na cabeça do tempo | Ride |
-| Segunda semicolcheia | Ride |
-| Terceira semicolcheia | Ride |
+| 1, 1& e 2 | Caixa e surdo juntos |
+| 2& | Pausa |
+| 3 | *Flam* na caixa |
+| 3& | Bumbo |
+| 4 | *Flam* na caixa |
 
-Para lembrar as durações: a semínima vale um tempo, a colcheia vale meio tempo e a semicolcheia vale um quarto de tempo. O intervalo entre esses três ataques é de uma semicolcheia.
+No Groove, os acentos na caixa nos tempos **3 e 4** servem apenas para marcar o lugar dos *flams*. Ao tocar, faça um *flam* em cada um desses tempos.
 
-### Exercício isolado no Groove
+<iframe src="https://guisso.dev/groove/#/embed/g/BH4AAEQCKqYVVVSIQAAAEBVVVABAAAAAIlN3ZWV0IENoaWxkIE8nIE1pbmUg4oCUIHF1YXJ0YSB2ZXoA" width="100%" height="300" frameborder="0" style="border:0" loading="lazy"></iframe>
 
-O exercício abaixo guarda apenas esses três ataques, a 126 BPM. **As posições vazias depois deles servem para isolar a prática.** O que acontece depois do terceiro toque ainda não foi descrito; essas pausas não confirmam uma parada da bateria durante o restante do compasso na gravação.
+[Abrir a quarta vez no Groove](https://guisso.dev/groove/#/g/BH4AAEQCKqYVVVSIQAAAEBVVVABAAAAAIlN3ZWV0IENoaWxkIE8nIE1pbmUg4oCUIHF1YXJ0YSB2ZXoA).
 
-<iframe src="https://guisso.dev/groove/#/embed/g/BH4AAEQBBEBUAAAAOlN3ZWV0IENoaWxkIE8gTWluZSAtIFRyZXMgc2VtaWNvbGNoZWlhcyBubyByaWRlIChyYXNjdW5obykNR3VucyBOJyBSb3Nlcw" width="100%" height="380" frameborder="0" style="border:0" loading="lazy"></iframe>
+## Base após a passagem
 
-[Abrir o exercício no Groove](https://guisso.dev/groove/#/g/BH4AAEQBBEBUAAAAOlN3ZWV0IENoaWxkIE8gTWluZSAtIFRyZXMgc2VtaWNvbGNoZWlhcyBubyByaWRlIChyYXNjdW5obykNR3VucyBOJyBSb3Nlcw).
+Depois da passagem da quarta vez, mantenha o **ride em todas as colcheias**, em **4/4 a 126 BPM**. No tempo 3, toque o bumbo junto com o ride nas duas colcheias.
 
-## Continuação do estudo
+| Peça | Contagem |
+| --- | --- |
+| Ride | 1, 1&, 2, 2&, 3, 3&, 4, 4& |
+| Bumbo | 1, 3 e 3& |
+| Caixa | 2 e 4 |
 
-Conferir a contagem da introdução e anotar o que vem depois dos três primeiros ataques no ride. As próximas bases, viradas e repetições da música serão acrescentadas conforme forem estudadas.
+O exercício abaixo mostra **um compasso** da base aprovada. A música segue com esse padrão, mas ainda falta conferir por quantos compassos.
+
+<iframe src="https://guisso.dev/groove/#/embed/g/BH4AAEQBJEYAQABAQABEAEREREQzU3dlZXQgQ2hpbGQgTycgTWluZSDigJQgYXDDs3MgYSBwYXNzYWdlbSAocmFzY3VuaG8pAA" width="100%" height="300" frameborder="0" style="border:0" loading="lazy"></iframe>
+
+[Abrir a base no Groove](https://guisso.dev/groove/#/g/BH4AAEQBJEYAQABAQABEAEREREQzU3dlZXQgQ2hpbGQgTycgTWluZSDigJQgYXDDs3MgYSBwYXNzYWdlbSAocmFzY3VuaG8pAA).
+
+## Virada no meio da frase
+
+Mantenha o **ride em todas as colcheias**, em **4/4 a 126 BPM**. A mudança começa logo depois do bumbo no **1**. Toque a caixa no **1&**, deixe só o ride no **2** e entre com o bumbo no **2&**.
+
+| Peça | Contagem |
+| --- | --- |
+| Ride | 1, 1&, 2, 2&, 3, 3&, 4, 4& |
+| Bumbo | 1, 2& e 3& |
+| Caixa | 1&, 3 e 4 |
+
+<iframe src="https://guisso.dev/groove/#/embed/g/BH4AAEQBJEYEAEBAQAQEAEREREQ" width="100%" height="300" frameborder="0" style="border:0" loading="lazy"></iframe>
+
+[Abrir a virada no Groove](https://guisso.dev/groove/#/g/BH4AAEQBJEYEAEBAQAQEAEREREQ).
+
+## Acompanhamento da guitarra
+
+Em um trecho da música, a bateria acompanha a frase da guitarra com o padrão abaixo. Falta conferir onde ele entra e quanto tempo dura.
+
+| Posição no compasso | O que tocar |
+| --- | --- |
+| 1 | Crash e bumbo juntos |
+| Última semicolcheia do tempo 1 | Caixa |
+| 2& | Crash e bumbo juntos |
+| Segunda semicolcheia do tempo 3 | Bumbo |
+| 4 | Ride e caixa juntos |
+
+No Groove, o primeiro compasso está marcado para tocar duas vezes e o segundo está vazio. Ainda falta verificar se há uma pausa nesse ponto da música.
+
+<iframe src="https://guisso.dev/groove/#/embed/g/BH4AAEQCpMYBAABAAAAAAEAEEAAAAAAAAAAAQAAAAABABAAAAAAAABA" width="100%" height="300" frameborder="0" style="border:0" loading="lazy"></iframe>
+
+[Abrir o acompanhamento da guitarra no Groove](https://guisso.dev/groove/#/g/BH4AAEQCpMYBAABAAAAAAEAEEAAAAAAAAAAAQAAAAABABAAAAAAAABA).
