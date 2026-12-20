@@ -2,6 +2,8 @@
 title: "Guns N' Roses - Sweet Child O' Mine"
 type: docs
 weight: 10
+aliases:
+  - /music/bateria/sweet-child-o-mine-guns-n-roses/
 ---
 
 **A transcrição da bateria ainda não está finalizada.** Estas anotações da aula com Erickson cobrem apenas os trechos estudados até agora.
