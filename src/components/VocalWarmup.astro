@@ -1,0 +1,192 @@
+---
+import GlowButton from './GlowButton.astro';
+import type { Language } from '../utils/wiki';
+
+interface Props { lang: Language }
+const en = Astro.props.lang === 'en';
+const copy = en ? {
+  start: 'Start', resume: 'Resume', pause: 'Pause', restart: 'Start over',
+  inhale: 'Breathe in', sound: 'Make the sound', rest: 'Rest', ready: 'Ready', end: 'Done',
+  rep: 'Rep', finish: 'Say a sentence. Does your speaking voice still feel easy?',
+} : {
+  start: 'Iniciar', resume: 'Continuar', pause: 'Pausar', restart: 'Recomeçar',
+  inhale: 'Inspire', sound: 'Faça o som', rest: 'Descanse', ready: 'Prepare-se', end: 'Fim',
+  rep: 'Repetição', finish: 'Fale uma frase. Sua voz continua saindo com facilidade?',
+};
+const steps = [
+  [0, 24, 'Sss, sss, sssss', en ? 'Two short hisses and one longer hiss. Keep your shoulders still.' : 'Dois sopros curtos e um longo. Deixe os ombros soltos.'],
+  [30, 55, 'Prrr', en ? 'Blow gently with the tip of your tongue between your lips.' : 'Deixe a ponta da língua entre os lábios e sopre de leve.'],
+  [60, 82, 'Mmm', en ? 'Hum softly. Glide a little higher and back down.' : 'Faça um “mmm” de aprovação. Suba um pouco a nota e volte.'],
+  [120, 304, 'Brrr', en ? 'Let your lips flutter on a gentle note. Switch to humming if they stop.' : 'Vibre os lábios com uma nota suave. Se travar, volte ao “mmm”.'],
+  [180, 546, 'Vocal fry', en ? 'Let a soft “ah” crackle briefly at the end. Keep it clean if you feel tension.' : 'No fim de um “ah” leve, deixe surgir um breve rangido. Se precisar forçar, mantenha a voz limpa.'],
+  [240, 720, 'Uh, uh, uh', en ? 'Three short, clean pulses on one comfortable note.' : 'Três pulsos curtos em voz limpa, na mesma nota confortável.'],
+  [260, 760, 'Fry scream', en ? 'One short “hey”. Only use distortion if it already comes easily.' : 'Um “ei” curto. Use o fry scream apenas se já sai sem esforço.'],
+  [280, 769, en ? 'Oo to oh' : 'Uh para ó', en ? 'Open your lips a little. Keep the volume steady. A clean tone works too.' : 'Abra um pouco a boca sem aumentar o volume. Pode fazer em voz limpa.'],
+] as const;
+---
+<section class="warmup" data-copy={JSON.stringify(copy)} aria-label={en ? 'Guided warm-up' : 'Aquecimento guiado'} hidden>
+  <div class="line">
+    <span data-rep></span>
+    <span class="clock" role="timer"></span>
+  </div>
+  <div class="segments">
+    {steps.map(([start, timestamp, title, cue], i) => (
+      <button type="button" data-start={start} data-time={timestamp} data-title={title} data-cue={cue}
+        aria-label={title} title={title} style={'flex:' + ((steps[i+1]?.[0] ?? 300) - start)}></button>
+    ))}
+  </div>
+  <div class="exercise">
+    <div class="dial">
+      <strong data-count></strong>
+      <span data-phase aria-live="polite"></span>
+    </div>
+    <div aria-live="polite">
+      <strong data-sound></strong>
+      <div data-cue-text></div>
+    </div>
+  </div>
+  <div class="line">
+    <div class="controls">
+      <GlowButton data-run variant="accent">{copy.start}</GlowButton>
+      <GlowButton data-prev variant="outline" aria-label={en ? 'Previous exercise' : 'Exercício anterior'}>←</GlowButton>
+      <GlowButton data-next variant="outline" aria-label={en ? 'Next exercise' : 'Próximo exercício'}>→</GlowButton>
+    </div>
+    <a data-video></a>
+  </div>
+  <small>{en ? 'Stop if your throat hurts, your voice gets hoarse or speaking feels harder.' : 'Pare se sentir dor, rouquidão ou esforço para falar. Respire antes do sinal se precisar.'}</small>
+</section>
+<dialog aria-labelledby="clip-name" class="clip">
+  <div class="line">
+    <strong id="clip-name"></strong>
+    <form method="dialog"><GlowButton type="submit" variant="outline">{en ? 'Close' : 'Fechar'}</GlowButton></form>
+  </div>
+  <div data-player></div>
+  <a target="_blank" rel="noopener">{en ? 'Open on YouTube' : 'Abrir no YouTube'} ↗</a>
+</dialog>
+<script>
+  const panel = document.querySelector<HTMLElement>('.warmup[data-copy]');
+  if (panel) setup(panel);
+
+  function setup(panel: HTMLElement) {
+    const copy = JSON.parse(panel.dataset.copy!);
+    const steps = Array.from(panel.querySelectorAll<HTMLButtonElement>('[data-start]'));
+    const start = (i: number) => Number(steps[i]?.dataset.start ?? 300);
+    const run = panel.querySelector<HTMLButtonElement>('[data-run]')!;
+    const prev = panel.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = panel.querySelector<HTMLButtonElement>('[data-next]')!;
+    const demo = panel.querySelector<HTMLAnchorElement>('[data-video]')!;
+    const clock = (s: number) => Math.floor(s/60) + ':' + String(s%60).padStart(2, '0');
+    function write(selector: string, text: string) {
+      const el = panel.querySelector(selector)!;
+      if (el.textContent !== text) el.textContent = text;
+    }
+    let position = 0, index = 0, base = 0, timer: number | undefined;
+    function draw() {
+      const seconds = Math.floor(position);
+      const done = seconds === 300;
+      const running = timer !== undefined;
+      index = steps.reduce((n, _, i) => seconds >= start(i) ? i : n, 0);
+      const { title, cue, time } = steps[index].dataset;
+      const rep = Math.floor((seconds - start(index))/10) + 1;
+      const count = (start(index+1) - start(index))/10;
+      const t = seconds % 10;
+      const cutoff = seconds < 240 ? 7 : index === 6 ? 4 : 5;
+      const [phase, left] = t < 3 ? [copy.inhale, 3-t] : t < cutoff ? [copy.sound, cutoff-t] : [copy.rest, 10-t];
+      write('.clock', clock(seconds) + ' / 5:00');
+      write('[data-rep]', done ? copy.end : (index+1) + '/8 · ' + copy.rep + ' ' + rep + '/' + count);
+      write('[data-sound]', done ? copy.end : title!);
+      write('[data-cue-text]', done ? copy.finish : cue!);
+      write('[data-phase]', done ? copy.end : running ? phase : position ? copy.pause : copy.ready);
+      write('[data-count]', done ? '✓' : left + ' s');
+      write('[data-run]', done ? copy.restart : running ? copy.pause : position ? copy.resume : copy.start);
+      prev.disabled = index === 0;
+      next.disabled = index === steps.length - 1;
+      demo.hidden = done;
+      demo.href = 'https://www.youtube.com/watch?v=q0CqM0S-MHc&t=' + time + 's';
+      demo.textContent = '▶ Britta · ' + clock(Number(time));
+      steps.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        const ratio = (seconds-start(i))/(start(i+1)-start(i));
+        button.style.setProperty('--fill', Math.min(100, Math.max(0, ratio * 100)) + '%');
+      });
+    }
+    function pause() {
+      clearInterval(timer);
+      timer = undefined;
+      draw();
+    }
+    function jump(i: number) {
+      position = start(i);
+      base = performance.now() - position * 1000;
+      draw();
+    }
+    run.onclick = () => {
+      if (timer !== undefined) return pause();
+      if (position === 300) position = 0;
+      base = performance.now() - position * 1000;
+      timer = window.setInterval(() => {
+        const old = Math.floor(position);
+        position = Math.min(300, (performance.now() - base)/1000);
+        if (position === 300) pause();
+        else if (Math.floor(position) !== old) draw();
+      }, 100);
+      draw();
+    };
+    steps.forEach((button, i) => button.onclick = () => jump(i));
+    prev.onclick = () => jump(index-1);
+    next.onclick = () => jump(index+1);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+    draw();
+    panel.hidden = false;
+
+    const dialog = document.querySelector<HTMLDialogElement>('dialog.clip')!;
+    const player = dialog.querySelector('[data-player]')!;
+    dialog.onclose = () => player.replaceChildren();
+    panel.closest('article')!.querySelectorAll<HTMLAnchorElement>('a[data-video], a[href^="https://www.youtube.com/watch?"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const url = new URL(link.href);
+        const id = url.searchParams.get('v');
+        if (!id || !/^[\w-]{11}$/.test(id)) return;
+        event.preventDefault();
+        pause();
+        const frame = document.createElement('iframe');
+        frame.title = link.textContent!;
+        frame.allowFullscreen = true;
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+        const time = parseInt(url.searchParams.get('t') || '0', 10);
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&start=' + time;
+        dialog.querySelector('strong')!.textContent = frame.title;
+        dialog.querySelector('a')!.href = link.href;
+        player.replaceChildren(frame);
+        dialog.showModal();
+      });
+    });
+  }
+</script>
+<style>
+  .warmup, .clip { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-panel); padding: clamp(.85rem, 3vw, 1.35rem); color: var(--reading-ink); font: 1rem/1.5 var(--sans); }
+  .warmup { margin-bottom: 1.6rem; }
+  .line, .controls, .segments { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .line { justify-content: space-between; font-size: var(--text-supporting); }
+  .clock, .dial { font-variant-numeric: tabular-nums; }
+  .segments { gap: 4px; flex-wrap: nowrap; }
+  .segments button { min-width: 0; padding: 0; border: none; background: none; height: 44px; }
+  .segments button::before { content: ''; display: block; height: 6px; border-radius: 5px; background: linear-gradient(to right, var(--accent) var(--fill), var(--line) var(--fill)); }
+  .segments button[aria-pressed=true]::before { height: 10px; background-color: var(--accent); background-image: linear-gradient(to right, var(--accent) var(--fill), color-mix(in srgb,var(--accent) 45%,var(--panel)) var(--fill)); }
+  .segments button:hover::before { background: var(--secondary); }
+  .exercise { display: grid; grid-template-columns: 7rem 1fr; gap: 1.2rem; align-items: center; margin-bottom: 1.3rem; }
+  .dial { display: grid; place-content: center; aspect-ratio: 1; border-radius: 50%; text-align: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--page)); font-size: .8rem; }
+  .dial strong { font-size: 2rem; line-height: 1.2; }
+  [data-sound] { display: block; font-size: 1.4rem; color: var(--ink); margin-bottom: .2rem; }
+  .warmup a, .clip a { color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; }
+  .warmup small { display: block; margin-top: 1rem; font-size: var(--text-supporting); }
+  .clip { width: min(94%, 52rem); }
+  .clip::backdrop { background: rgb(0 0 0 / 65%); }
+  .clip :global(iframe) { display: block; width: 100%; aspect-ratio: 16/9; max-height: 66vh; border: 0; margin-top: .8rem; }
+  @media (max-width: 32rem) {
+    .exercise { grid-template-columns: 1fr; gap: .6rem; }
+    .dial { display: flex; align-items: center; gap: .65rem; aspect-ratio: auto; padding: .35rem; border-radius: var(--radius-control); }
+  }
+  @media print { .warmup, .clip { display: none; } }
+</style>

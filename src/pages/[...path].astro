@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import WikiPage from '../layouts/WikiPage.astro';
+import VocalWarmup from '../components/VocalWarmup.astro';
 import { getWiki, href, type WikiPage as Page } from '../utils/wiki';
 
 export const getStaticPaths = (async () => {
@@ -30,5 +31,6 @@ const Content = markdown?.Content;
 ---
 
 <WikiPage {page} {pages} headings={markdown?.headings ?? []}>
+  {page.slug === 'music/aquecimento-fry-scream' && <VocalWarmup lang={page.lang} />}
   {Content && <Content />}
 </WikiPage>
